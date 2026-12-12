@@ -14,6 +14,15 @@ _Last updated: 2026-12-12_
 3. Install OPNsense, enable Suricata in **IDS mode** (alert only) with ET Open rulesets and the Hyperscan pattern matcher.
 4. Verify traffic in Firewall → Log Files → Live View, and trigger a first test alert.
 
+## How we work
+
+- **Guide, don't solve.** For each step: goal and concepts first, then Badr tries. Hints when stuck; full solution with explanation only if he still can't get it.
+- **Every technical term is explained** the first time it appears, directly and technically.
+- **Claude handles Git, GitHub and documentation.** Badr focuses on building and learning.
+- **Screenshots:** Claude asks with "📸 Screenshot: <what to capture>". Public IPs, passwords, keys and other people's devices are blurred before sharing.
+- **One conversation per phase** (or half-phase). Each new conversation starts by reading this file.
+- **Language:** conversations in Darija; repository docs in English.
+
 ## Decisions
 
 | Date | Decision | Reason |
