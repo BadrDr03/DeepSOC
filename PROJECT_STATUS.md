@@ -32,7 +32,19 @@ _Last updated: 2026-12-12_
 | 2026-12-12 | Malware analysis (CAPE, REMnux) only on an isolated network | Prevent detonated samples from reaching real devices |
 | 2026-12-12 | Learning project, 6-month timeline | Goal is deep understanding of each tool, not a CV deliverable or a product |
 | 2026-12-12 | Real hardware, not a virtual lab: a self-assembled desktop PC becomes the OPNsense router on the real network | Learn by doing in real conditions, including building the PC from parts. The laptop (Zenbook Pro Duo, 16 GB, no Ethernet port) stays the daily machine |
+| 2026-12-12 | Add a response layer: OpenClaw prepares actions, a human approves each one | Mentor's design. OpenClaw has many reported security issues, so it runs with least privilege, isolated, with a short whitelist of allowed actions, and never acts without approval |
 | 2026-12-12 | Add Zeek next to Suricata | Full connection/DNS/HTTP/TLS metadata for threat hunting, not only signature alerts |
+
+## Mentor's reference pipeline
+
+```
+OPNsense → Suricata + Q-Feeds → Wazuh Manager → Alert Normalization
+→ Local AI (Ollama) → Incident Analysis → OpenClaw → Human Approval → Approved Response
+```
+
+Mentor's target home network also includes: ISP box/router in AP mode with DHCP off, Unbound DNS,
+ntopng, bogon/private network blocking, malware & botnet blocklists (Q-Feeds, DNSBL), IPS,
+family/IoT device isolation, WireGuard VPN, encrypted config backups, Slack notifications.
 
 ## Open questions
 

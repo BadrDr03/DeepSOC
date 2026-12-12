@@ -40,8 +40,13 @@ The goal is to learn each tool in depth, not to ship a product. Every phase is d
           └─────────┬─────────┘
                     │
           ┌─────────┴─────────┐
-          │  Local LLM        │  incident summary report → analyst decides
+          │  Local LLM        │  alert normalization → incident analysis
           │  (Ollama)         │
+          └─────────┬─────────┘
+                    │  proposed action
+          ┌─────────┴─────────┐
+          │  OpenClaw agent   │  prepares the response (block IP, isolate host...)
+          │  Human approval   │  analyst approves or rejects → approved response
           └───────────────────┘
 ```
 
@@ -49,12 +54,13 @@ The goal is to learn each tool in depth, not to ship a product. Every phase is d
 
 | # | Layer | Tools | Purpose |
 |---|---|---|---|
-| 1 | Network perimeter | OPNsense, Suricata, ET Open, Q-Feeds, Zeek | Filter, inspect and log all traffic in/out |
+| 1 | Network perimeter | OPNsense, Suricata, ET Open, Q-Feeds, Zeek, Unbound DNS, ntopng, WireGuard | Filter, inspect and log all traffic in/out; secure DNS; traffic analysis; VPN access; device isolation |
 | 2 | Endpoint | Wazuh agent, Sysmon | Process, file and vulnerability telemetry |
 | 3 | SIEM / correlation | Wazuh (indexer based on OpenSearch) | Centralize logs, write rules, correlate alerts |
 | 4 | DFIR | Velociraptor, Volatility | Investigate hosts and memory after an alert |
 | 5 | Malware analysis | CAPE, REMnux | Sandbox and reverse suspicious files |
-| 6 | AI triage | Ollama (local LLM) | Summarize evidence into a report for the analyst |
+| 6 | AI triage | Alert normalization, Ollama (local LLM) | Turn alerts into one common format, then summarize evidence into an incident analysis |
+| 7 | Response | OpenClaw (AI agent), human approval | Propose a response action; nothing runs until the analyst approves it |
 
 ## Roadmap
 
