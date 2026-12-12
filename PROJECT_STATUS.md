@@ -35,7 +35,7 @@ _Last updated: 2026-12-12_
 
 ## Open questions
 
-- Hardware for the OPNsense box and for Wazuh (RAM needs).
+- Hardware: available laptop is an Asus Zenbook Pro Duo (16 GB RAM, 1 TB SSD, no built-in Ethernet port). Proposed plan: run phases 1–3 as a **virtual lab** on the laptop (OPNsense, Wazuh and one endpoint as VMs on isolated virtual networks), then move OPNsense to a dedicated box with 2 NICs for the real network. CAPE (phase 5) and the LLM (phase 6) likely need more RAM or a second machine.
 - Exact name of the "limited edition, 3 devices" threat-intel/blocking product mentioned by the mentor.
 - Monitoring other people's traffic on the shared network requires their consent.
 
