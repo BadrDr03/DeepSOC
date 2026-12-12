@@ -9,7 +9,7 @@ _Last updated: 2026-12-12_
 ## Next step
 
 **Phase 1 — Network perimeter.**
-1. Choose the hardware for the OPNsense box (2 network interfaces required: WAN + LAN; a USB-Ethernet adapter can add the second one).
+1. Build the OPNsense PC from parts (at least 2 Ethernet ports: WAN + LAN, ideally Intel NICs).
 2. Design the topology: ISP box in bridge/AP mode → OPNsense WAN → OPNsense LAN → switch/AP → devices.
 3. Install OPNsense, enable Suricata in **IDS mode** (alert only) with ET Open rulesets and the Hyperscan pattern matcher.
 4. Verify traffic in Firewall → Log Files → Live View, and trigger a first test alert.
@@ -31,11 +31,12 @@ _Last updated: 2026-12-12_
 | 2026-12-12 | Suricata in IDS mode first, IPS later | Strict rules in IPS mode from day one would block legitimate traffic before tuning |
 | 2026-12-12 | Malware analysis (CAPE, REMnux) only on an isolated network | Prevent detonated samples from reaching real devices |
 | 2026-12-12 | Learning project, 6-month timeline | Goal is deep understanding of each tool, not a CV deliverable or a product |
+| 2026-12-12 | Real hardware, not a virtual lab: a self-assembled desktop PC becomes the OPNsense router on the real network | Learn by doing in real conditions, including building the PC from parts. The laptop (Zenbook Pro Duo, 16 GB, no Ethernet port) stays the daily machine |
 | 2026-12-12 | Add Zeek next to Suricata | Full connection/DNS/HTTP/TLS metadata for threat hunting, not only signature alerts |
 
 ## Open questions
 
-- Hardware: available laptop is an Asus Zenbook Pro Duo (16 GB RAM, 1 TB SSD, no built-in Ethernet port). Proposed plan: run phases 1–3 as a **virtual lab** on the laptop (OPNsense, Wazuh and one endpoint as VMs on isolated virtual networks), then move OPNsense to a dedicated box with 2 NICs for the real network. CAPE (phase 5) and the LLM (phase 6) likely need more RAM or a second machine.
+- Hardware: components, budget and whether one machine runs OPNsense only or more services. To be settled in the PC build conversation.
 - Exact name of the "limited edition, 3 devices" threat-intel/blocking product mentioned by the mentor.
 - Monitoring other people's traffic on the shared network requires their consent.
 
